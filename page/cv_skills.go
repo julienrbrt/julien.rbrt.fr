@@ -17,7 +17,7 @@ func (p *CV) renderSkills() *vecty.HTML {
 			},
 			&component.ListItem{
 				Prefix: "Programming:",
-				Title:  "Go, Rust, SQL, Solidity, Sui Move",
+				Title:  "Go, TypeScript, Rust, SQL, Solidity, Sui Move",
 			},
 			&component.ListItem{
 				Prefix: "Infrastructure:",
