@@ -19,6 +19,10 @@ type Experience struct {
 	Company     string
 	URL         string
 	Description string
+	// Credit attributes the entry to a company, e.g. "via Yield Enjoyoors B.V.".
+	// It is shown in brackets after the company, linked to CreditURL when set.
+	Credit    string
+	CreditURL string
 }
 
 func (w *Experience) Render() vecty.ComponentOrHTML {
@@ -28,6 +32,7 @@ func (w *Experience) Render() vecty.ComponentOrHTML {
 			vecty.If(w.JobTitle != "", elem.Strong(vecty.Text(w.JobTitle))),
 			vecty.If(w.JobTitle == "", elem.Strong(w.renderCompany())),
 			vecty.If(w.JobTitle != "", vecty.Text(" at "), w.renderCompany()),
+			vecty.If(w.Credit != "", vecty.Text(" ("), renderLink(w.Credit, w.CreditURL), vecty.Text(")")),
 			vecty.If(w.JobTitle != "", vecty.Text(fmt.Sprintf(", %s", w.Location))),
 			vecty.If(w.JobTitle == "", vecty.Text(fmt.Sprintf(", %s", w.Location))),
 		),
@@ -36,14 +41,19 @@ func (w *Experience) Render() vecty.ComponentOrHTML {
 }
 
 func (w *Experience) renderCompany() vecty.ComponentOrHTML {
-	if w.URL == "" {
-		return vecty.Text(w.Company)
+	return renderLink(w.Company, w.URL)
+}
+
+// renderLink returns name as a link to url, or as plain text when url is empty.
+func renderLink(name, url string) vecty.ComponentOrHTML {
+	if url == "" {
+		return vecty.Text(name)
 	}
 
 	return elem.Anchor(
 		vecty.Markup(vecty.Class("co")),
-		vecty.Markup(prop.Href(w.URL)),
-		vecty.Text(w.Company),
+		vecty.Markup(prop.Href(url)),
+		vecty.Text(name),
 	)
 }
 

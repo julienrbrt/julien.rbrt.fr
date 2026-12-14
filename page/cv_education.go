@@ -19,8 +19,8 @@ func (p *CV) renderEducation() *vecty.HTML {
 				Location:  "Almelo, Netherlands",
 				JobTitle:  "Bachelor of Business & IT - Graduation Internship",
 				Company:   "Bolk",
-				Description: `Helped Bolk to get more out of their trucks data.
-				Automatized generation and data analysis of their drivers' driving style reports,
+				Description: `Helped Bolk to get more out of their trucks' data.
+				Automated generation and data analysis of their drivers' driving style reports,
 				and made the reports more useful and appealing for their drivers. The project was made in Go and R.`,
 			},
 			&component.Experience{

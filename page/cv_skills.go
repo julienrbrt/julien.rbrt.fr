@@ -21,7 +21,7 @@ func (p *CV) renderSkills() *vecty.HTML {
 			},
 			&component.ListItem{
 				Prefix: "Infrastructure:",
-				Title:  "Docker, PostgreSQL, Sqlite, Protobuf, Redis",
+				Title:  "Docker, PostgreSQL, SQLite, Protobuf, Redis",
 			},
 			&component.ListItem{
 				Prefix: "AI:",

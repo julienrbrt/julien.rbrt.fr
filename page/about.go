@@ -25,7 +25,7 @@ func (p *About) Render() vecty.ComponentOrHTML {
 					vecty.Text("Julien Robert"),
 				),
 				vecty.Text(", Protocol Engineer, currently based in the Netherlands.")),
-			elem.Heading1(vecty.Text("Go and Crypto enthusiast, explore my contributions on "),
+			elem.Heading1(vecty.Text("Go and blockchain enthusiast, explore my contributions on "),
 				elem.Anchor(
 					vecty.Markup(prop.Href("https://github.com/julienrbrt")),
 					vecty.Text("GitHub"),
